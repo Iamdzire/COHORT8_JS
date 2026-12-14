@@ -12,7 +12,7 @@ orderPizza(pizzaReady)
 console.log("Fetching the remote")
 
 /** Quick explanation to the code above: This simply shows how callback functions can be used to control asynchronisation.
-orderPizza function first runs even though it would take 5 seconds to run, then pizzaReady would run next.
+orderPizza function first runs(in the background) even though it would take 5 seconds to run, then pizzaReady would run next(in javascript).
 Thats why the terminal would print "Eat the pizza" after 5 seconds.
  */
 

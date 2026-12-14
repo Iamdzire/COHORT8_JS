@@ -122,9 +122,9 @@ console.log(execute(showMessage))
 
 // In the above examples, we can say that sayName, double and showMessage are the callback functions passed into another function.
 
-/* Whenever a functions parameter is being invoked with an argument,
+/* Whenever a functions parameter is invoked with an argument,
 it usually means when it's function is being invoked, it is invoked with another function,
-and if that function it's being invoked with requires an argument, it gets it's 
+and if that function that it's being invoked with requires an argument, it gets it's 
 argument from the other function invoked parameter */
 
 /* Async js 
