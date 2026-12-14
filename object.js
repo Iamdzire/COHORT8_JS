@@ -9,6 +9,7 @@
 let student = {name: "Christopher", age: 22, score: 76}
 student.name = "Tuff"
 console.log(student)
+console.log(student.name)
 delete student.score
 console.log(student)
 student.height = 5.9

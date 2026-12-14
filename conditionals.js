@@ -120,10 +120,11 @@ for(let count = 0; count<number.length; count++){
 
 
 
-/**  While Loop: Used when you do not know the amount of time you want the code to run for. This is the syntax
- * while(condition){
- * code to repeat
- * } */
+/*  While Loop: Used when you do not know the amount of time you want the code to run for. This is the syntax
+initiation(e.g let y = 12)
+ while(condition){
+ increament
+ } */
 
 //always make sure the condition will eventally become false, if not the code will repeat to infinity
 
@@ -151,7 +152,25 @@ for(let student of students){
     console.log(`Welcome ${student}!`)
 }
 
+/* Loop control: break and continue
+break: Stops the loop
+continue: Skips to the next iteration */
 
+// continue
+for(let q = 1; q <= 10; q++){
+    if(q % 2 === 0){
+        continue; // Skip even numbers
+    }
+    console.log(`odd number: ${q}`)
+}
 
+// break
+let numbers = [1, 3, 5, 7, 9, 2, 4, 6, 8]
+let target = 7
 
-
+for(let s = 0; s <= numbers.length; s++){
+    if(numbers[s] === target){
+        console.log(`found ${target} at position ${s}`)
+        break
+    }
+}

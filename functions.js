@@ -120,24 +120,40 @@ const showMessage = message => message
 const execute = callBack => callBack(`I am learning callbacks`)
 console.log(execute(showMessage))
 
-/** In the above examples, we can say that sayName, double and showMessage are the callback functions passed into another function.
+// In the above examples, we can say that sayName, double and showMessage are the callback functions passed into another function.
 
-Understanding: using the first example; All we need to understand is that when we called the function "useCallback(sayName)" using console.log,
-sayName (function) equals the parameter myNameIs, automatically making myNameIs a function.
-Which means myNameIs(same with double) can be called with an argument("Asake").
-Then when sayName is called as the callback function using console.log, it prints "My name is Asake"
-This applies to the remaining two and other callback functions
- */
+/* Whenever a functions parameter is being invoked with an argument,
+it usually means when it's function is being invoked, it is invoked with another function,
+and if that function it's being invoked with requires an argument, it gets it's 
+argument from the other function invoked parameter */
 
+/* Async js 
+Javascript runs code in a particular manner(from top to bottom), hence making it synchronous.
+The entire idea around asynchronization comes from the idea that it disobeys that pattern.
+Now javascript doesn't handle asynchronous code like set timeouts, event listeners, fetching etc,
+they run in the background, hence making it asynchronous.
+When javascript sees codes like this, it skips it and continues on with it synchronous pattern.
+Now because that async process doesn't run in javascript, we need a way to tell us that that async
+process is finished, which is why we give them callback functions which javascript can handle to tell us 
+that async process has finished, or maybe something went wrong to catch the error*/
 
-// Async js
+/* Background process: Now when javascript sees async processes, it hands it over to the background,
+when that process has finished running, the callback function attached to that async process is put
+in something called a callback queue. There is also something called an event loop which watches 2
+things(callstack and callback queue). Now it would only send the callback function into javascript to run
+once it sees that javascript callstack is empty */
+
+/* 4 ways of handling async functions:
+callbacks
+.then & .catch
+async/await
+async handler */
+
 
 const orderPizza = callback => {
     setTimeout(() => { 
         const food = "pizza"
-        const fruit = "Banana"
         callback(food)
-        callback(fruit)
     }, 5000)
 }
 const pizzaReady = food => console.log(`Eat the ${food}`)
@@ -145,20 +161,14 @@ const pizzaReady = food => console.log(`Eat the ${food}`)
 orderPizza(pizzaReady)
 console.log("Fetching the remote")
 
-/** Quick explanation to the code above: This simply shows how callback functions can be used to control asynchronisation.
-orderPizza function first runs even though it would take 5 seconds to run, then pizzaReady would run next.
-Thats why the terminal would print "Eat the pizza" after 5 seconds.
- */
 
-const testing =test => {
-    const fruit = "apple"
-    test()
+const testing = test => {
+    test("Banana")
 }
 const getFruit = fruit => console.log(`I love ${fruit}`)
 testing(getFruit)
 
-/** Here we can see that the testing function runs first because the terminal printed "I love undefined",
-because the callback does not have an argument
- */
 
-// Nothing here
+/* Factory Functions
+
+*/

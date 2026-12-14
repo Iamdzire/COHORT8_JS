@@ -18,7 +18,7 @@ Thats why the terminal would print "Eat the pizza" after 5 seconds.
 
 const testing =test => {
     const fruit = "apple"
-    test()
+    test(fruit)
 }
 const getFruit = fruit => console.log(`I love ${fruit}`)
 testing(getFruit)
