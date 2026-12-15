@@ -6,7 +6,7 @@ const me = {
 
 console.log(me.talk())
 const me2 = () => "Listening"
-me.talk() = me2()
+me.talk = me2
 console.log(me.talk())
 
 console.log(me)
