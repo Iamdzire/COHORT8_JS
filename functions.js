@@ -113,7 +113,7 @@ const useCallBack = myNameIs => myNameIs("Asake")
 console.log(useCallBack(sayName))
 
 /* Notice how we don't invoke sayname. This is known as function referencing, and you do that
-when copying functions, reassigning functions or when they are used as callbacks */
+when copying functions, comparing, reassigning functions or when they are used as callbacks */
 
 const double = number => number * 2
 const run = multiplication => multiplication(15)
