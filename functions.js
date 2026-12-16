@@ -27,9 +27,7 @@ function welcome(name){
 welcome("Esther")
 
 /** "return" keyword is used to send the result of a function
- * A function without return keyword will return "undefined" when that function is put in a variable and printed out
- *  Any code after the "return" keyword would be ignored
- *  After using "return" in your function code, always use console.log when calling your function */
+ *  Any code after the "return" keyword would be ignored */
 
 // Static Function
 
@@ -94,7 +92,7 @@ const minus = (num) =>{
 let result = minus(75)
 console.log(result)
 
-/** When using the arrow function for just one parameter, you can remove the parenthesis around the parameter. 
+/* When using the arrow function for just one parameter, you can remove the parenthesis around the parameter. 
  - Also, when using the arrow function for just one line of code, you can remove the curly braces and the "return" keyword. */
 
 const haller = name => `Hello, ${name} !`
@@ -125,10 +123,8 @@ console.log(execute(showMessage))
 
 // In the above examples, we can say that sayName, double and showMessage are the callback functions passed into another function.
 
-/* Whenever a functions parameter is invoked with an argument,
-it usually means when it's function is being invoked, it is invoked with another function,
-and if that function that it's being invoked with requires an argument, it gets it's 
-argument from the other function invoked parameter */
+/* Whenever a functions parameter is invoked with an argument, it means we are passing the
+argument on to the callback function */
 
 /* Async js 
 Javascript runs code in a particular manner(from top to bottom), hence making it synchronous.
@@ -171,8 +167,3 @@ const testing = test => {
 const getFruit = fruit => console.log(`I love ${fruit}`)
 
 testing(getFruit)
-
-
-/* Factory Functions
-
-*/
