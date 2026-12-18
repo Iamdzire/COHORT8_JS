@@ -58,8 +58,12 @@ which would point to String.prototype, and that String.prototype would also have
 
 /* Now back to business */
 
+// Ways to create object that inherit from each other
+
 /* If i wanted different object to inherit from a single created object without duplicating code, there are different ways
-to go about it */
+to go about it
+- Object.create()
+- Object.setPrototypeOf() */
 
 const cloth = {
     function(){
@@ -82,7 +86,8 @@ it shows as an empty object(but not really empty) because it has no direct prope
 property pointing to the properties the object it is inheriting from has */
 console.log(inherit.__proto__.__proto__ === cloth.__proto__) //true
 
-const inheritx2 = Object.create(inherit)
+const inheritx2 = {}
+Object.setPrototypeOf(inheritx2, inherit)
 inheritx2.color = "red"
 
 console.log(inheritx2)
@@ -100,7 +105,11 @@ console.log(inheritx2.size) // small
 
 // Inheritance for classes
 
-function Person() {} // constructor function
+function Person(name, age, height) { // constructor function
+    this.name = name
+    this.age = age
+    this.height = height
+} 
 Person.prototype.talk = () => "Talking"
 
 /* This is same as writing
@@ -108,14 +117,65 @@ class Person {
     talk(){
         return "Talking"
     }
+        constructor (name, age, height) {
+            this.name = name
+            this.age = age
+            this.height = height
+        }
 }
 */
 
 /* when a constructor function is created, javascript attaches an empty object of .prototype to
-it, also know that this empty object has a constructor reference. Therefore, person.prototype is going to have:
+it, also know that this empty object has a constructor reference and a because its an object, its going to have
+a proto pointing to Object.prototype. Therefore, person.prototype is going to have:
 talk: () => "Talking"
-constructor: class Person */
+constructor: class Person
+__proto__: Object.prototype */
+
+console.log(Person.prototype)
+console.log(Person.__proto__)
+
+/*Also that constructor function, since it is a function, is also going to have its own "__proto__"
+property pointing to Function.prototype, which also has a proto pointing to Object.prototype */
 
 
-const chigo = new Person()
+const chigo = new Person("Chigo", 22, "7`8")
 console.log(chigo)
+
+/* Now we usually put the "this" keyword inside the constructor function to add direct properties
+to the object that would be doing the inheriting. Therefore chigo would have direct properties
+of name and age and these won't be in the proto */
+
+const chigoSon = Object.create(chigo)
+console.log(chigoSon)
+
+/* So chigoSon is going to have a proto that points to the objects of chigo(name, age, height)
+which is going to have a proto that points to Person.prototype which is going to have a proto that
+points to Object.prototype */
+
+
+// Factory functions: Can also be used to create objects that inherit form eachother
+
+/* These are functions that create object and return them */
+
+const personFactory = (name, sports) => {
+    return {
+        talk(){
+            return `Hello!! I am ${name}`
+        },
+        play(){
+            return `I am playing ${sports}`
+        }
+    }
+}
+const ben = personFactory("ben", "football")
+console.log(ben)
+console.log(ben.play())
+
+const jill = personFactory("jill", "basketball")
+console.log(jill)
+console.log(jill.play())
+
+/* So here, it inherits it's properties directly(no proto created this time around) and since it is an
+object, it is going to have a proto pointing to Object.prototype */
+
