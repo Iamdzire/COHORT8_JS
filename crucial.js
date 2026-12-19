@@ -308,7 +308,7 @@ console.log(speed.apply(license, [false, 50]))
 /* Note: In javascript, primitive datatypes(string, number, boolean, undefined, null), are assigned
 by value, while objects(object, array, function, date, regex) are assigned by refferences. What
 this simply means is that objects are built from scratch and their variables point to the location
-of the object, not the object itself. Thats why */
+of the object in memory, not the object itself. Thats why */
 
 const a = 1
 const b = 1
@@ -319,3 +319,23 @@ const c = [1]
 const d = [1]
 
 console.log(c === d) // false
+
+let e = 5 // e = value
+let f = e // f = that same value(5)
+console.log(f) // 5
+
+e = 7 // e gets changed to 7
+console.log(f) // f stays at 5
+
+let g = {name: "Chigo"} // Built a reference
+let h = g // declared h that to be of that reference
+console.log(h) // {name: "Chigo"}
+
+g.name =  "Emmanuel" // Changed a property in that reference
+console.log(h) // {name: "Emmanuel"}  still same reference
+
+g = {name: "George"} // reference changed
+console.log(h) // {name: "Emmanuel"}  h still has the old reference
+
+h = g // reassigned h to the new reference
+console.log(h) // {name: "George"} h now has the new reference
