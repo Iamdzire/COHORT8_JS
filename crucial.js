@@ -139,7 +139,7 @@ console.log(Person.__proto__)
 property pointing to Function.prototype, which also has a proto pointing to Object.prototype */
 
 
-const chigo = new Person("Chigo", 22, "7`8")
+const chigo = new Person("Chigo", 22, "6`8")
 console.log(chigo)
 
 /* Now we usually put the "this" keyword inside the constructor function to add direct properties
@@ -152,6 +152,34 @@ console.log(chigoSon)
 /* So chigoSon is going to have a proto that points to the objects of chigo(name, age, height)
 which is going to have a proto that points to Person.prototype which is going to have a proto that
 points to Object.prototype */
+
+class Human {
+    walk(){
+        return "I can walk"
+    }
+    talk(){
+        return "I can talk"
+    }
+    constructor (height, color) {
+        this.height = height
+        this.color = color
+    }
+}
+
+class SuperHuman extends Human {
+    jumpHigh(){
+        return "I got vertical"
+    }
+    fly(){
+        return "I can fly"
+    }
+}
+
+const augustine = new SuperHuman("6`8", "dark")
+console.log(augustine)
+
+/* When you want the instance to share methods of 2 classes, we use the extend. It would throw
+error if you try to share constructor of two class */
 
 
 // Factory functions: Can also be used to create objects that inherit form eachother
@@ -178,4 +206,99 @@ console.log(jill.play())
 
 /* So here, it inherits it's properties directly(no proto created this time around) and since it is an
 object, it is going to have a proto pointing to Object.prototype */
+
+// "this" keyword
+
+console.log(this) // when accessed globally(outside a function), gives the window object
+
+function talk() {
+    return this
+}
+
+const dele = {
+    name: "chigo",
+    talk
+}
+
+console.log(dele.talk())
+
+/* When used inside a function(normal, factory, constructor), "this" is usually whats at the
+left side of the function invocation.
+log of dele.talk() returns "this", which is dele, so log of dele.talk() returns dele object */
+
+console.log(talk())
+
+console.log(window.talk())
+
+/* If there is nothing on the left of the function invocation, it logs to window object, which
+means if there is nothing on the left, there is an invinsible window on the left */
+
+function speak() {
+    return `I am ${this.name}`
+}
+
+const liza = {
+    name: "Liza",
+    speak
+}
+
+const holmes = {
+    name: "Holmes",
+    speak
+}
+
+console.log(liza.speak())
+console.log(holmes.speak())
+
+/* There's are ways to sneak in a particular object to become "this", which is by using the
+bind method, or call method, or apply method(calls automatically, but you have to put the
+argument in an array(thats if the function has parameters that require argument)) */
+
+const lizaSpeak = speak.bind(liza)
+console.log(lizaSpeak()) // It is a method, so we invoke/call it
+
+console.log(speak.call(holmes)) // This would call it automatically
+
+/* Also what if the function that the "this" is under had parameters */
+
+function speed(drunk, speed) {
+    if(drunk){
+        if(speed <= 150 && speed > 100){
+            return `${this.name} is overspeeding`
+        }
+        if(speed <= 100 && speed > 45){
+            return `${this.name} is driving fast`
+        }
+        if(speed <= 45){
+            return `${this.name} is not driving fast`
+        }
+        else{
+            return `${this.name} is drunk and probably gonna kill himself`
+        }
+    }
+    
+    if(!drunk){
+        if(speed <= 150 && speed > 100){
+            return `${this.name} is being very irresponsible`
+        }
+        if(speed <= 100 && speed > 45){
+            return `${this.name} is driving too fast`
+        }
+        if(speed <= 45){
+            return `${this.name} is not driving at a too crazy speed`
+        }
+        else{
+            return `${this.name} is probably gonna kill himself`
+        }
+    }
+}
+
+const license = {
+    name: "Chigo"
+}
+
+console.log(speed.call(license, true, 1000))
+console.log(speed.call(license, false, 100))
+console.log(speed.bind(license, true, 12)())
+console.log(speed.apply(license, [false, 50]))
 

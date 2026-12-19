@@ -70,7 +70,10 @@ console.log(whatYouGot)
 
 /** Scope
  * - Global Scope: variables declared outside a function which can be accessed by any function
- * - local scope: variables declared inside a function, and can be accessed by only that function */
+ * - Function Scope: variables declared inside a function, and can be accessed by only that function
+ * - Block Scope: variables declared inside a block(if, else, loops etc), and can be accessed by only that block
+
+var is function scoped, while let and const are block scoped */
 
 function studentScore(score){
     if(score >= 70){
@@ -138,13 +141,13 @@ that async process has finished, or maybe something went wrong to catch the erro
 
 /* Background process: Now when javascript sees async processes, it hands it over to the background,
 when that process has finished running, the callback function attached to that async process is put
-in something called a callback queue. There is also something called an event loop which watches 2
-things(callstack and callback queue). Now it would only send the callback function into javascript to run
+in something called a task queue. There is also something called an event loop which watches 2
+things(callstack and task queue). Now it would only send the callback function into javascript to run
 once it sees that javascript callstack is empty */
 
 /* 4 ways of handling async functions:
 callbacks
-.then & .catch
+promises
 async/await
 async handler */
 
