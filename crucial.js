@@ -302,3 +302,20 @@ console.log(speed.call(license, false, 100))
 console.log(speed.bind(license, true, 12)())
 console.log(speed.apply(license, [false, 50]))
 
+
+
+
+/* Note: In javascript, primitive datatypes(string, number, boolean, undefined, null), are assigned
+by value, while objects(object, array, function, date, regex) are assigned by refferences. What
+this simply means is that objects are built from scratch and their variables point to the location
+of the object, not the object itself. Thats why */
+
+const a = 1
+const b = 1
+
+console.log(a === b) // true
+
+const c = [1]
+const d = [1]
+
+console.log(c === d) // false
