@@ -184,7 +184,7 @@ error if you try to share constructor of two class */
 
 // Factory functions: Can also be used to create objects that inherit form eachother
 
-/* These are functions that create object and return them */
+/* These are functions that create object and RETURNS them */
 
 const personFactory = (name, sports) => {
     return {

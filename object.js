@@ -4,7 +4,7 @@
  *  The key is the name of the property and the value is the data associated with that property
  *  The key and value are separated by a colon(:)
  *  you can access the value of a property using dot notation or bracket notation
- *  you can also add new properties to an object using dot notation or bracket notation */
+ *  you can also add new properties to an object using dot notation(for keys) or bracket notation(for expression) */
 
 let student = {name: "Christopher", age: 22, score: 76}
 student.name = "Tuff"
@@ -14,6 +14,22 @@ delete student.score
 console.log(student)
 student.height = 5.9
 console.log(student)
+
+// Bracket notation
+const me = {
+    color: "Dark",
+    height: "6`8"
+}
+
+console.log(me["color"]) // Dark
+
+const myHeight = "height"
+console.log(me[myHeight]) // 6`8
+
+const myName = "name"
+me[myName] = "Uche"
+
+console.log(me) // name added
 
 // Object destructuring: allows you easily extract values from an object 
 let {name, age} = student

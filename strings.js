@@ -94,3 +94,7 @@ console.log(cardNumber.padStart(16, "*"))
 
 let repeatString = "OAU POST UTME PAST QUESTIONS "
 console.log(repeatString.repeat(5))
+
+// We can also index strings just like arrays
+const name = "Uchende chigozie Emmanuel"
+console.log(name[0]) // U
