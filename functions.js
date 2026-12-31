@@ -87,7 +87,7 @@ function studentScore(score){
 let yourScore = studentScore(66)
 console.log(yourScore)
 
-// Arrow function
+// Arrow Function and Function Expression
 
 const minus = (num) =>{
     return num - 50
@@ -107,14 +107,15 @@ sayHi()
 const showArtist = name => `I love listening to ${name}`
 console.log(showArtist("burnaBoy"))
 
-// Callback function: They are functions you pass into another function as argument to be used later by the first function.
+// Callback function: They are functions you pass into another function to be used later by the first function.
 
 const sayName = name => `My name is ${name}`
 const useCallBack = myNameIs => myNameIs("Asake")
 console.log(useCallBack(sayName))
 
 /* Notice how we don't invoke sayname. This is known as function referencing, and you do that
-when copying functions, comparing, reassigning functions or when they are used as callbacks */
+when copying functions, comparing, reassigning functions or when they are used as callbacks,
+because when you invoke a function, you are passing in the return value */
 
 const double = number => number * 2
 const run = multiplication => multiplication(15)
