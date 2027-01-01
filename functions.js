@@ -146,11 +146,9 @@ in something called a task queue. There is also something called an event loop w
 things(callstack and task queue). Now it would only send the callback function into javascript to run
 once it sees that javascript callstack is empty */
 
-/* 4 ways of handling async functions:
-callbacks
-promises
-async/await
-async handler */
+/* 2 ways of handling async functions:
+- callbacks
+- promises: 3 ways of handling promises(.then & .catch, async/await, async handler) */
 
 
 const orderPizza = callback => {

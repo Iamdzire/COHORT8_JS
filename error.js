@@ -15,7 +15,7 @@ try {
     console.log("This line will NOT run.");
 } catch (error) {
     // This runs ONLY if something goes wrong
-    console.log("An error occurred: " + error.message + " " + error.name + " " + error.stack);
+    console.log("An error occurred: " + error.message + "    " + error.name + "    " + error.stack);
 }
 
 console.log("The program continues here.");
