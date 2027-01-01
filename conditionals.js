@@ -39,8 +39,10 @@ if(studentScore >= 90){
 /** switch: When you are checking one variable against many possible values,
 switch is cleaner and easier to read than a long chain of else if statements
 *   case: Each possible value of the variable you are checking.
-*   break: Stops JavaScript from falling into the next case. Always include this!
+*   break: Stops JavaScript from falling into the next case.
 *   default: Runs when no case matches (like else in an if statement). */
+
+/* Rule of thomb: Switch on the variable/parameter(if it's a function) and case on the value/argument(if it's a function) */
 
 let day = "Monday"
 switch(day){

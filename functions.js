@@ -3,12 +3,6 @@
  * code to run when you call the function
  * } */
 
-/** function declaration are of two types
- * - Name function (function)
- * - Arrow function (=>) */
-
-
-
 function sayHello(){
     console.log("Hello, everyone!")
 }
@@ -107,7 +101,7 @@ sayHi()
 const showArtist = name => `I love listening to ${name}`
 console.log(showArtist("burnaBoy"))
 
-// Callback function: They are functions you pass into another function to be used later by the first function.
+// Callback function: They are functions you pass into another function to be called later by the first function.
 
 const sayName = name => `My name is ${name}`
 const useCallBack = myNameIs => myNameIs("Asake")

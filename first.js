@@ -66,3 +66,9 @@ console.log(gender)
 let fruits = ["apple", "banana", "cherry", 1, 2, true];
 console.log(fruits)
 console.log(typeof(fruits))
+
+
+/* Note: var, let, const, function declaration(not expression), and class are all hoisted. var is hoisted and initialized as
+undefined. let, const and class are hoisted but kept in something called a TDZ, which means if you try to access
+them early, you would get a reference error. function declaration are hoisted and are kept in the memory, so they
+would work normally if you try accessing them early */
