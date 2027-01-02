@@ -80,7 +80,7 @@ inherit.something = "anything"
 pointing to Object.prototype). What this means is that the new object is going to build a proto ontop of
 the proto its inheriting from, and that proto is going to point to the object properties */
 console.log(inherit)
-console.log(inherit.function())
+console.log(inherit.function()) // Looking good
 /* function() is a property of it's proto and not it's direct property, thats why when we log inherit,
 it shows as an empty object(but not really empty) because it has no direct property, but has a proto
 property pointing to the properties the object it is inheriting from has */

@@ -72,3 +72,5 @@ console.log(typeof(fruits))
 undefined. let, const and class are hoisted but kept in something called a TDZ, which means if you try to access
 them early, you would get a reference error. function declaration are hoisted and are kept in the memory, so they
 would work normally if you try accessing them early */
+
+
